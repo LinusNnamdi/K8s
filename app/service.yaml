@@ -1,0 +1,15 @@
+# Finds the Pods created by deployment.yaml and sends traffic to them
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-svc
+  namespace: web-app                # Must be in the same Namespace!
+spec:
+  type: LoadBalancer
+  selector:
+    app: my-web                      # 6. Matches label 'app: my-web' from File B!
+  ports:
+    - port: 80
+      targetPort: 80
+      protocol: TCP

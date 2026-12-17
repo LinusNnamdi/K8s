@@ -1,0 +1,33 @@
+# This pulls your container image from AWS ECR (or Docker Hub) and stamps 
+# labels onto the created Pods
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: web-app                 # 1. Links to File A by Namespace name
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: my-web                    # 2. Deployment tracks Pods with this label
+  template:
+    metadata:
+      labels:
+        app: my-web                  # 3. Stamps this label onto every Pod
+    spec:
+      imagePullSecrets:
+        - name: aws-ecr-cred         # 4. Uses Secret in 'secrets/' folder to log into ECR
+      containers:
+        - name: web-container
+          # 5. Pulls directly from AWS ECR (or use 'nginx:latest' for Docker Hub)
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "250m"
+            limits:
+              memory: "128Mi"
+              cpu: "500m"

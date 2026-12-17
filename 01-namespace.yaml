@@ -1,0 +1,6 @@
+# This creates an isolated logical folder inside Kubernetes
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: web-app
